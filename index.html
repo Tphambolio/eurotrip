@@ -99,12 +99,20 @@
     }
 
     // Add markers for each stop, with numbered and color-coded markers
+    var bounds = L.latLngBounds(); // Create bounds to fit all markers
+
     stops.forEach(function(stop, index) {
         var markerColor = getMarkerColor(stop.season); // Get color for season
-        L.marker([stop.lat, stop.lon], { icon: createIcon(index + 1, markerColor) }) // Add the number and color class to the marker
+        var marker = L.marker([stop.lat, stop.lon], { icon: createIcon(index + 1, markerColor) }) // Add the number and color class to the marker
             .addTo(map)
             .bindPopup("<b>Stop " + (index + 1) + ": " + stop.name + "</b><br>" + stop.info + "<br><b>Duration of Stay:</b> " + stop.duration + "<br><b>Arrival Date:</b> " + stop.arrivalDate);
+
+        // Extend bounds to include this marker
+        bounds.extend([stop.lat, stop.lon]);
     });
+
+    // Fit map to show all markers with some padding
+    map.fitBounds(bounds, { padding: [50, 50] });
 </script>
 
 </body>
